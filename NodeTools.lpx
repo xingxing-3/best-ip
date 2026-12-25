@@ -1,0 +1,12 @@
+#!name = 节点工具 NodeTools（星星替代版）
+#!desc = 出口IP/落地/ISP、接口延迟、Netflix/YouTube/ChatGPT/Disney+ 解锁粗测。原 NodeTools 站点失效后的自写替代。
+#!author = 星星
+#!loon_version = 3.0.0
+#!tag = 工具,节点
+
+[Script]
+cron "0 9 * * *" script-path=https://raw.githubusercontent.com/xingxing-3/best-ip/main/NodeTools.js, tag=节点工具定时检测, enable=false
+http-request ^https?:\/\/nodetools\.local\/check script-path=https://raw.githubusercontent.com/xingxing-3/best-ip/main/NodeTools.js, tag=节点工具手动检测, enable=true
+
+[Mitm]
+hostname = nodetools.local
