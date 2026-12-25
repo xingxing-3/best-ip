@@ -1,10 +1,15 @@
-#!name = 节点工具 NodeTools（星星替代版）
-#!desc = 出口IP/落地/ISP、接口延迟、Netflix/YouTube/ChatGPT/Disney+ 解锁粗测。原 NodeTools 站点失效后的自写替代。
-#!author = 星星
-#!loon_version = 3.0.0
-#!tag = 工具,节点
+#!name = 节点工具 NodeTools（整合版）
+#!desc = 入口落地/地理位置/节点解锁查询 + 节点纯净度检测(IP2Location风险原分)。在所有节点页面长按节点出现菜单后测试。
+#!author = 星星整合
+#!loon_version = 3.5.1(998)
+#!tag = 节点检测,工具
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Node_detection_tool.png
 
 [Script]
+generic then script("https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script/NetworkEntryAndExitQueries.js") with tag="入口落地查询", img_url="globe.asia.australia.system", timeout=10
+generic then script("https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script/LocationDetection.js") with tag="地理位置查询", img_url="location.circle.system", timeout=10
+generic then script("https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script/NodeUnlockDetection.js") with tag="节点解锁查询", img_url="play.circle.system", timeout=20
+generic then script("https://raw.githubusercontent.com/xingxing-3/best-ip/main/PurityCheck.js") with tag="节点纯净度检测", img_url="shield.lefthalf.filled.system", timeout=20
 cron "0 9 * * *" script-path=https://raw.githubusercontent.com/xingxing-3/best-ip/main/NodeTools.js, tag=节点工具定时检测, enable=false
 http-request ^https?:\/\/nodetools\.local\/check script-path=https://raw.githubusercontent.com/xingxing-3/best-ip/main/NodeTools.js, tag=节点工具手动检测, enable=true
 
