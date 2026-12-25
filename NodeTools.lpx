@@ -1,17 +1,13 @@
 #!name = 节点工具 NodeTools（整合版）
-#!desc = 入口落地/地理位置/节点解锁查询 + 节点纯净度检测(IP2Location风险原分)。在所有节点页面长按节点出现菜单后测试。
+#!desc = 入口落地/地理位置/节点解锁 + 节点质量查询(纯净度)。在所有节点页面长按节点出现菜单后测试。
 #!author = 星星整合
 #!loon_version = 3.5.1(998)
 #!tag = 节点检测,工具
+#!select = MaskIP,false,true
 #!icon = https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Node_detection_tool.png
 
 [Script]
 generic then script("https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script/NetworkEntryAndExitQueries.js") with tag="入口落地查询", img_url="globe.asia.australia.system", timeout=10
 generic then script("https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script/LocationDetection.js") with tag="地理位置查询", img_url="location.circle.system", timeout=10
 generic then script("https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script/NodeUnlockDetection.js") with tag="节点解锁查询", img_url="play.circle.system", timeout=20
-generic then script("https://raw.githubusercontent.com/xingxing-3/best-ip/main/PurityCheck4.js") with tag="节点纯净度检测", img_url="shield.lefthalf.filled.system", timeout=20
-cron "0 9 * * *" script-path=https://raw.githubusercontent.com/xingxing-3/best-ip/main/NodeTools.js, tag=节点工具定时检测, enable=false
-http-request ^https?:\/\/nodetools\.local\/check script-path=https://raw.githubusercontent.com/xingxing-3/best-ip/main/NodeTools.js, tag=节点工具手动检测, enable=true
-
-[Mitm]
-hostname = nodetools.local
+generic script-path=https://raw.githubusercontent.com/Roddy-D/Loon_plugins/refs/heads/main/script/iptest.js, timeout=15, tag=节点质量查询, img-url=globe.asia.australia.system
