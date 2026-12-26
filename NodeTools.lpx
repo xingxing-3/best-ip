@@ -1,13 +1,14 @@
 #!name = 节点工具 NodeTools（整合版）
-#!desc = 入口落地/地理位置/节点解锁 + 节点质量查询(纯净度)。在所有节点页面长按节点出现菜单后测试。
+#!desc = 入口落地/地理位置/节点解锁 + 节点质量查询(纯净度+AbuseIPDB举报)。AbuseIPDBKey填自己的免费key才显示举报记录。在所有节点页面长按节点出现菜单后测试。
 #!author = 星星整合
 #!loon_version = 3.5.1(998)
 #!tag = 节点检测,工具
 #!select = MaskIP,false,true
+#!input = AbuseIPDBKey
 #!icon = https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Node_detection_tool.png
 
 [Script]
 generic then script("https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script/NetworkEntryAndExitQueries.js") with tag="入口落地查询", img_url="globe.asia.australia.system", timeout=10
 generic then script("https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script/LocationDetection.js") with tag="地理位置查询", img_url="location.circle.system", timeout=10
 generic then script("https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script/NodeUnlockDetection.js") with tag="节点解锁查询", img_url="play.circle.system", timeout=20
-generic script-path=https://raw.githubusercontent.com/xingxing-3/best-ip/main/iptest-lite2.js, timeout=15, tag=节点质量查询, img-url=globe.asia.australia.system
+generic script-path=https://raw.githubusercontent.com/xingxing-3/best-ip/main/iptest-lite4.js, timeout=20, tag=节点质量查询, img-url=globe.asia.australia.system
